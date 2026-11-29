@@ -14,6 +14,7 @@
     "test": "node scripts/prepare-downloads.mjs && node scripts/run-tests.mjs",
     "eval": "node evals/run.mjs",
     "eval:offline": "node evals/run.mjs --mock bad",
+    "deploy": "npx wrangler d1 migrations apply site-creator-d1 --remote --config dist/server/wrangler.json && npx wrangler deploy --config dist/server/wrangler.json",
     "db:migrate:local": "node scripts/migrate-local-db.mjs",
     "db:generate": "drizzle-kit generate",
     "corti:init": "npx @corti/cli models init --region eu --scope project --tools opencode --no-shell-rc",

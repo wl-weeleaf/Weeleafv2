@@ -4,8 +4,9 @@ import hostingConfig from "./.openai/hosting.json";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { sites } from "./build/sites-vite-plugin";
 
+// Set CF_D1_DATABASE_ID (Cloudflare build variable) to deploy against a real D1 database.
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
-  "00000000-0000-4000-8000-000000000000";
+  process.env.CF_D1_DATABASE_ID || "00000000-0000-4000-8000-000000000000";
 
 const { d1, r2 } = hostingConfig;
 
@@ -22,6 +23,8 @@ const localBindingConfig = {
           binding: d1,
           database_name: "site-creator-d1",
           database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          // Resolved relative to dist/server/wrangler.json at deploy time.
+          migrations_dir: "../../drizzle",
         },
       ]
     : [],
